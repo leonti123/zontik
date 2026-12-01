@@ -454,8 +454,28 @@ footer .cp{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-t
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 @media (max-width:720px){.sec{padding:60px 0}.sec-h{margin-bottom:24px}body{font-size:16px}.lead{font-size:16.5px}}
 </style>
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114812834', 'ym');
+
+    ym(114812834, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    // Goals: lead = form sent, contact = click on a phone or messenger link
+    window.goal = function(n, p){ try { ym(114812834, 'reachGoal', n, p); } catch (e) {} };
+    document.addEventListener("click", function(e){
+        var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+        var h = a.getAttribute('href'), via =
+            /^tel:/.test(h) ? 'phone' : /wa\.me|whatsapp/.test(h) ? 'whatsapp' : /max\.ru/.test(h) ? 'max' :
+            /t\.me/.test(h) ? 'telegram' : /vk\.me|vk\.(ru|com)\/im/.test(h) ? 'vk-msg' : '';
+        if (via) goal("contact", {via: via});
+    });
+</script>
 </head>
 <body>
+<noscript><img src="https://mc.yandex.ru/watch/114812834" style="position:absolute;left:-9999px" alt=""></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1261,7 +1281,7 @@ footer .cp{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-t
       ok = (await res.json()).ok === true;
     } catch (x) {}
     btn.disabled = false; btn.textContent = 'Отправить заявку';
-    if (ok) { $('f-body').hidden = true; $('sent').hidden = false; cart = []; save(); renderCart(); syncAdds(); $('sent').focus({preventScroll: true}); $('sent').scrollIntoView({block: 'center'}); }
+    if (ok) { goal('lead'); $('f-body').hidden = true; $('sent').hidden = false; cart = []; save(); renderCart(); syncAdds(); $('sent').focus({preventScroll: true}); $('sent').scrollIntoView({block: 'center'}); }
     else { $('fallback').hidden = false; $('fallback').scrollIntoView({block: 'center'}); }
   });
   $('copy').onclick = async () => {
